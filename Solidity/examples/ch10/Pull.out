@@ -1,0 +1,36 @@
+> deploy PushPayouts from alice
+  ok: PushPayouts is now "pushpayouts"
+> deploy Refuser from alice
+  ok: Refuser is now "refuser"
+> pushpayouts.addWinner(alice) from alice
+  ok
+> pushpayouts.addWinner(refuser) from alice
+  ok
+> pushpayouts.addWinner(bob) from alice
+  ok
+> pushpayouts.fund() from carol with 3.0 ether
+  ok
+> pushpayouts.payAll() from carol
+  reverted: Error("one payment failed")
+# Now the pull version: the refuser cannot stop anybody else.
+> deploy PullPayouts from alice
+  ok: PullPayouts is now "pullpayouts"
+> pullpayouts.credit(alice) from carol with 1.0 ether
+  ok
+  event Credited(to=alice, amount=1000000000000000000)
+> pullpayouts.credit(refuser) from carol with 1.0 ether
+  ok
+  event Credited(to=refuser, amount=1000000000000000000)
+> pullpayouts.credit(bob) from carol with 1.0 ether
+  ok
+  event Credited(to=bob, amount=1000000000000000000)
+> pullpayouts.withdraw() from alice
+  ok
+  event Withdrawn(to=alice, amount=1000000000000000000)
+> pullpayouts.withdraw() from alice
+  reverted: Error("nothing owed")
+> pullpayouts.withdraw() from bob
+  ok
+  event Withdrawn(to=bob, amount=1000000000000000000)
+> pullpayouts.owed(refuser) from alice
+  = 1000000000000000000

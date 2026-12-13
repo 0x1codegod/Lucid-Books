@@ -1,0 +1,4 @@
+&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &quot;quotes&quot;
+alert("x") & "quotes"
+a+b%26c%3Dd%2F%C3%A9
+q=php+8&page=2

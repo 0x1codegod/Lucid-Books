@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Solution: highlight</title></head>
+<body>
+  <ul id="list"><li>One</li><li>Two</li><li>Three</li></ul>
+  <script>
+    for (const li of document.querySelectorAll("#list li")) {
+      li.classList.add("seen");
+      li.textContent += " (seen)";
+    }
+    console.log(document.getElementById("list").innerHTML);
+  </script>
+</body>
+</html>

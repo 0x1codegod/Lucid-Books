@@ -1,0 +1,10 @@
+const text = "  Lucid JavaScript  ";
+console.log(text.length);
+console.log(text.trim());
+console.log(text.trim().toUpperCase());
+console.log(text.includes("Java"));
+console.log(text.trim().slice(0, 5));
+console.log(text.trim().at(-1));
+console.log("ha".repeat(3));
+console.log("a-b-c".replaceAll("-", "+"));
+console.log("a,b,c".split(","));

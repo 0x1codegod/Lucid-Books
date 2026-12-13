@@ -1,0 +1,9 @@
+compile TxOrigin.sol
+deploy PhishableWallet as bad value 5 ether from alice
+deploy SafeWallet as good value 5 ether from alice
+deploy Phisher as phisher from carol
+say Alice is tricked into calling the Phisher.
+tx phisher.claimFreeToken ["@bad"] from alice
+balance bad
+tx phisher.claimFreeToken ["@good"] from alice
+balance good

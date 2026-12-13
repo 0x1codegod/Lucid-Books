@@ -1,0 +1,5 @@
+compile ch06-Safe.sol
+deploy Safe
+tx safe.deposit value 1 ether from bob
+tx safe.withdraw ["2 ether"] from bob
+tx safe.withdraw ["1 ether"] from bob

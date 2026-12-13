@@ -1,0 +1,15 @@
++----+------------+-----------+--------------------------+---------------+---------------------+
+| id | first_name | last_name | email                    | city          | created_at          |
++----+------------+-----------+--------------------------+---------------+---------------------+
+|  1 | Amaka      | Obi       | amaka.obi@example.com    | Abuja         | 2025-12-01 09:00:00 |
+|  2 | Tunde      | Bello     | tunde.bello@example.com  | Lagos         | 2025-12-01 09:00:00 |
+|  3 | Chidi      | Eze       | chidi.eze@example.com    | Enugu         | 2025-12-01 09:00:00 |
+|  4 | Fatima     | Yusuf     | fatima.yusuf@example.com | Kano          | 2025-12-01 09:00:00 |
+|  5 | Ngozi      | Okafor    | ngozi.okafor@example.com | Abuja         | 2025-12-01 09:00:00 |
+|  6 | Emeka      | Nwosu     | emeka.nwosu@example.com  | Port Harcourt | 2025-12-01 09:00:00 |
+|  7 | Zainab     | Musa      | zainab.musa@example.com  | Kano          | 2025-12-01 09:00:00 |
+|  8 | Seyi       | Adeyemi   | seyi.adeyemi@example.com | Lagos         | 2025-12-01 09:00:00 |
+|  9 | Ibrahim    | Sani      | ibrahim.sani@example.com | Abuja         | 2025-12-01 09:00:00 |
+| 10 | Ada        | Uche      | ada.uche@example.com     | Enugu         | 2025-12-01 09:00:00 |
+| 11 | Kelechi    | Ibe       | kelechi.ibe@example.com  | NULL          | 2025-12-01 09:00:00 |
++----+------------+-----------+--------------------------+---------------+---------------------+

@@ -1,0 +1,4 @@
+> deploy C from alice
+  ok: C is now "c"
+> c.who() from alice
+  = "C > B > A > Base"

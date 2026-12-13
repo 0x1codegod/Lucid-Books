@@ -1,0 +1,5 @@
+{ name: 'Kano Store', open: true } { name: 'Kano Store', open: false, city: 'Kano' }
+{ name: 'Kano Store', open: true }
+{ name: 'Kano Store', open: false }
+[ 1, 2, 3 ]
+[ 1, 2, 3 ] [ 1, 2, 3, 4 ]

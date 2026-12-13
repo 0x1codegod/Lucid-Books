@@ -1,0 +1,11 @@
+GET /web/ch08/greet.php?name=Ada
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Greeting</title></head><body><h1>Hello, Ada!</h1></body></html>
+
+GET /web/ch08/greet.php
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Greeting</title></head><body><h1>Hello, stranger!</h1></body></html>
+
+GET /web/ch08/greet.php?name=%3Cscript%3Ealert(1)%3C/script%3E
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Greeting</title></head><body><h1>Hello, &lt;script&gt;alert(1)&lt;/script&gt;!</h1></body></html>

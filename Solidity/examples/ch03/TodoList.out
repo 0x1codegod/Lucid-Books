@@ -1,0 +1,26 @@
+> deploy TodoList from alice
+  ok: TodoList is now "todolist"
+> todolist.add("Buy data bundle") from alice
+  ok
+  event TaskAdded(owner=alice, id=0, text="Buy data bundle")
+> todolist.add("Read chapter 3") from alice
+  ok
+  event TaskAdded(owner=alice, id=1, text="Read chapter 3")
+> todolist.add("Call mum") from bob
+  ok
+  event TaskAdded(owner=bob, id=0, text="Call mum")
+> todolist.count(alice) from alice
+  = 2
+> todolist.count(bob) from alice
+  = 1
+> todolist.get(alice, 1) from alice
+  = ["Read chapter 3", false, 1800000000]
+> todolist.complete(1) from alice
+  ok
+  event TaskDone(owner=alice, id=1)
+> todolist.get(alice, 1) from alice
+  = ["Read chapter 3", true, 1800000000]
+> todolist.openCount(alice) from alice
+  = 1
+> todolist.complete(5) from alice
+  reverted: Panic(0x32) array index out of bounds

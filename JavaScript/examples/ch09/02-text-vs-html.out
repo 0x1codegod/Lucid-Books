@@ -1,0 +1,4 @@
+A shows: <b>Hello</b>
+B shows: Hello
+A has a <b> element: false
+B has a <b> element: true

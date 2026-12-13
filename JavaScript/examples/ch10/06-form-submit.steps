@@ -1,0 +1,4 @@
+fill #email ada@example.com
+fill #city Enugu
+click button
+print #message

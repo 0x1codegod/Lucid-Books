@@ -1,0 +1,10 @@
+compile Chat.sol
+deploy Chat
+tx chat.say ["hello?"] from alice
+tx chat.join from alice
+tx chat.say ["Hello, everyone"] from alice
+tx chat.join from bob
+tx chat.say ["Welcome, Bob"] from alice
+tx chat.join from bob
+topic Message(address,string,uint256)
+topic Joined(address)

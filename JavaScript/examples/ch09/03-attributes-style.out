@@ -1,0 +1,8 @@
+https://example.com
+https://lucidity.example/books
+false
+true red hidden
+true
+background-color: skyblue; font-family: cursive;
+42
+<div id="box" data-user-id="42" class="red hidden" style="background-color: skyblue; font-family: cursive;" data-role="admin">Box</div>

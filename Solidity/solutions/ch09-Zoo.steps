@@ -1,0 +1,6 @@
+compile ch09-Zoo.sol
+deploy Dog
+deploy Cat
+deploy Zoo
+call zoo.listen ["@dog"]
+call zoo.listen ["@cat"]

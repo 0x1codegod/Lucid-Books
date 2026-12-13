@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Send a form as JSON</title></head>
+<body>
+  <form id="order">
+    <label>Product <input id="product" name="product" value="Notebook A5"></label>
+    <label>Quantity <input id="quantity" name="quantity" type="number" value="1"></label>
+    <button>Order</button>
+  </form>
+  <p id="status">Waiting</p>
+  <script>
+    document.getElementById("order").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = document.getElementById("status");
+      const body = Object.fromEntries(new FormData(event.target));
+      body.quantity = Number(body.quantity);          // form values are always text
+      status.textContent = "Sending...";
+      try {
+        const response = await fetch("/api/echo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const result = await response.json();
+        status.textContent = `Server received: ${JSON.stringify(result.received)}`;
+      } catch (error) {
+        status.textContent = "Failed: " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+GET /web/ch08/greet.php?name=Ada
+GET /web/ch08/greet.php
+GET /web/ch08/greet.php?name=%3Cscript%3Ealert(1)%3C/script%3E

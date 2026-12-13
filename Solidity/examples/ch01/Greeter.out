@@ -1,0 +1,10 @@
+> deploy Greeter from alice
+  ok: Greeter is now "greeter"
+> greeter.greeting() from alice
+  = "Hello"
+> greeter.greet("Amaka") from alice
+  = "Hello, Amaka!"
+> greeter.setGreeting("Good morning") from bob
+  ok
+> greeter.greet("Amaka") from alice
+  = "Good morning, Amaka!"

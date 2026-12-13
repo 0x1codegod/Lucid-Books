@@ -1,0 +1,13 @@
+# 2**128 is 340282366920938463463374607431768211456
+> deploy UncheckedShop("340282366920938463463374607431768211456") from alice
+  ok: UncheckedShop is now "bad"
+> bad.buy("340282366920938463463374607431768211456") from carol
+  ok
+> bad.items(carol) from alice
+  = 340282366920938463463374607431768211456
+> deploy CheckedShop("340282366920938463463374607431768211456") from alice
+  ok: CheckedShop is now "good"
+> good.buy("340282366920938463463374607431768211456") from carol
+  reverted: Panic(0x11) arithmetic overflow or underflow
+> good.items(carol) from alice
+  = 0

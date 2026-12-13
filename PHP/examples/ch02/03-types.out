@@ -1,0 +1,19 @@
+integer 42
+double  8.062
+string  "text"
+boolean true
+NULL    null
+array   [1,2]
+array   {"a":1}
+int(42)
+float(3.14)
+string(2) "hi"
+bool(false)
+NULL
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  string(3) "two"
+}
+float(9.223372036854776E+18)

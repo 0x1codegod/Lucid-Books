@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>The event object</title></head>
+<body>
+  <a id="link" href="https://example.com">Do not leave</a>
+  <input id="box" type="text">
+  <script>
+    document.getElementById("link").addEventListener("click", (event) => {
+      event.preventDefault();                 // stop the browser following the link
+      console.log(event.type, event.target.id, event.defaultPrevented);
+    });
+    document.getElementById("box").addEventListener("keydown", (event) => {
+      console.log("key:", event.key);
+    });
+  </script>
+</body>
+</html>

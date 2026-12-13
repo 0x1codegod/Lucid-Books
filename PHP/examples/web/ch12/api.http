@@ -1,0 +1,7 @@
+GET /web/ch12/api.php
+GET /web/ch12/api.php?id=3
+GET /web/ch12/api.php?id=999
+POST-JSON /web/ch12/api.php {"name":"Stapler","price":950}
+POST-JSON /web/ch12/api.php {"name":"","price":-5}
+POST-JSON /web/ch12/api.php {broken
+POST /web/ch12/api.php name=form

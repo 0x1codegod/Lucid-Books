@@ -1,0 +1,1 @@
+error 5333: Source file requires different compiler version (current compiler is 0.9.0+commit.e1c1dafd.Emscripten.clang) - note that nightly builds are considered to be strictly less than the released version

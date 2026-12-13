@@ -1,0 +1,20 @@
+GET /web/ch08/signup.php
+-> 200
+Set-Cookie: PHPSESSID=<id>; path=/
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign up</title></head><body><form method="post" action="/web/ch08/signup.php"><input name="name" value=""><input name="email" value=""><input name="age" value=""><button>Join</button></form></body></html>
+
+POST /web/ch08/signup.php name=&email=nope&age=9
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign up</title></head><body><p class="error">Name is required (60 characters at most).</p><p class="error">Enter a valid email address.</p><p class="error">Age must be a whole number from 13 to 120.</p><form method="post" action="/web/ch08/signup.php"><input name="name" value=""><input name="email" value="nope"><input name="age" value="9"><button>Join</button></form></body></html>
+
+POST /web/ch08/signup.php name=Ada&email=ada%40example.com&age=24
+-> 303
+Location: /web/ch08/signup.php
+
+GET /web/ch08/signup.php
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign up</title></head><body><p class="flash">Welcome, Ada!</p><form method="post" action="/web/ch08/signup.php"><input name="name" value=""><input name="email" value=""><input name="age" value=""><button>Join</button></form></body></html>
+
+GET /web/ch08/signup.php
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign up</title></head><body><form method="post" action="/web/ch08/signup.php"><input name="name" value=""><input name="email" value=""><input name="age" value=""><button>Join</button></form></body></html>

@@ -1,0 +1,23 @@
+> deploy Lockbox(3600) from alice
+  reverted: Error("deposit too small")
+> deploy Lockbox(3600) from alice with 2.0 ether
+  ok: Lockbox is now "lockbox"
+> lockbox.owner() from alice
+  = alice
+> lockbox.MIN_DEPOSIT() from alice
+  = 10000000000000000
+> lockbox.timeLeft() from alice
+  = 3600
+> balance of lockbox
+  = 2.0 ether
+> lockbox.withdraw() from bob
+  reverted: Error("not the owner")
+> lockbox.withdraw() from alice
+  reverted: Error("still locked")
+(time moves forward 3601 seconds)
+> lockbox.timeLeft() from alice
+  = 0
+> lockbox.withdraw() from alice
+  ok
+> balance of lockbox
+  = 0.0 ether

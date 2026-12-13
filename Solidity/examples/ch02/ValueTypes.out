@@ -1,0 +1,30 @@
+> deploy ValueTypes from alice
+  ok: ValueTypes is now "valuetypes"
+> valuetypes.small() from alice
+  = 250
+> valuetypes.negative() from alice
+  = -42
+> valuetypes.deployer() from alice
+  = alice
+> valuetypes.tag() from alice
+  = 0x6c75636964000000000000000000000000000000000000000000000000000000
+> valuetypes.level() from alice
+  = 1
+> valuetypes.addSmall(5) from alice
+  = 255
+> valuetypes.addSmall(6) from alice
+  reverted: Panic(0x11) arithmetic overflow or underflow
+> valuetypes.addWrapping(10) from alice
+  = 4
+> valuetypes.divide(7, 2) from alice
+  = 3
+> valuetypes.divide(7, 0) from alice
+  reverted: Panic(0x12) division by zero
+> valuetypes.units() from alice
+  = [1000000000000000000, 1000000000, 172800]
+> valuetypes.setLevel(2) from alice
+  ok
+> valuetypes.isHigh() from alice
+  = true
+> valuetypes.setLevel(3) from alice
+  reverted (no reason given)

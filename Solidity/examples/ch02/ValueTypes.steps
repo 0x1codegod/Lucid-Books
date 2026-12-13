@@ -1,0 +1,16 @@
+compile ValueTypes.sol
+deploy ValueTypes from alice
+call valuetypes.small
+call valuetypes.negative
+call valuetypes.deployer
+call valuetypes.tag
+call valuetypes.level
+call valuetypes.addSmall [5]
+call valuetypes.addSmall [6]
+call valuetypes.addWrapping [10]
+call valuetypes.divide [7, 2]
+call valuetypes.divide [7, 0]
+call valuetypes.units
+tx valuetypes.setLevel [2]
+call valuetypes.isHigh
+tx valuetypes.setLevel [3]

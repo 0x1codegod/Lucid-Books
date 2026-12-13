@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Attributes and styles</title></head>
+<body>
+  <a id="link" href="https://example.com">Example</a>
+  <div id="box" data-user-id="42">Box</div>
+  <script>
+    const link = document.getElementById("link");
+    console.log(link.getAttribute("href"));
+    link.setAttribute("href", "https://lucidity.example/books");
+    console.log(link.href);
+    link.removeAttribute("href");
+    console.log(link.hasAttribute("href"));
+
+    const box = document.getElementById("box");
+    box.classList.add("big", "red");
+    box.classList.remove("big");
+    console.log(box.classList.toggle("hidden"), box.className);
+    console.log(box.classList.contains("red"));
+
+    box.style.backgroundColor = "skyblue";   // CSS background-color becomes backgroundColor
+    box.style.fontFamily = "cursive";
+    console.log(box.getAttribute("style"));
+
+    console.log(box.dataset.userId);          // data-user-id becomes dataset.userId
+    box.dataset.role = "admin";
+    console.log(box.outerHTML);
+  </script>
+</body>
+</html>

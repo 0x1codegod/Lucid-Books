@@ -1,0 +1,13 @@
+compile Functions.sol
+deploy Functions
+call functions.add [2, 3]
+call functions.addThree [1, 2, 3]
+call functions.storedPlus [5]
+tx functions.setStored [100]
+call functions.storedPlus [5]
+call functions.divmod [17, 5]
+call functions.minMax [[8, 3, 9, 1]]
+call functions.describe(uint256) [7]
+call functions.describe(string) ["hi"]
+call functions.useFree [21]
+call functions.revealSecret

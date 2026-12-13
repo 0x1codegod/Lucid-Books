@@ -1,0 +1,12 @@
+Pounded yam costs 2200
+spicy
+Jollof rice   1,500
+Pounded yam   2,200
+Suya          800
+4500
+Array
+(
+    [Jollof rice] => 1500
+    [Pounded yam] => 2200
+    [Suya] => 800
+)

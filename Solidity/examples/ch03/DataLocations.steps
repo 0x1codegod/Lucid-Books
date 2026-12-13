@@ -1,0 +1,14 @@
+compile DataLocations.sol
+deploy DataLocations
+call datalocations.numbers [0]
+call datalocations.changeCopy
+call datalocations.numbers [0]
+tx datalocations.changeStored
+call datalocations.numbers [0]
+call datalocations.sum [[10, 20, 30]]
+call datalocations.squares [4]
+tx datalocations.push [7]
+call datalocations.length
+call datalocations.numbers [3]
+tx datalocations.pop
+call datalocations.numbers [3]

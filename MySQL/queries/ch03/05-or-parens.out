@@ -1,0 +1,9 @@
++-----------------+------------+---------+
+| name            | category   |   price |
++-----------------+------------+---------+
+| Notebook A4     | Stationery | 1100.00 |
+| Highlighter Set | Stationery | 1200.00 |
+| Coffee Mug      | Home       | 2500.00 |
+| Water Bottle    | Home       | 3000.00 |
+| Desk Lamp       | Home       | 6500.00 |
++-----------------+------------+---------+

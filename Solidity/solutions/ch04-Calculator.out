@@ -1,0 +1,10 @@
+> deploy Calculator from alice
+  ok: Calculator is now "calculator"
+> calculator.add(2, 3) from alice
+  = 5
+> calculator.subtract(3, 5) from alice
+  reverted: Panic(0x11) arithmetic overflow or underflow
+> calculator.divide(9, 2) from alice
+  = 4
+> calculator.divide(9, 0) from alice
+  reverted: DivisionByZero()

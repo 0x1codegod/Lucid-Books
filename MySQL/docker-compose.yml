@@ -1,0 +1,8 @@
+# Throwaway MySQL for running the book's examples.  Start:  docker compose up -d
+# Pin the tag to the MySQL version you want the book tested against.
+services:
+  mysql:
+    image: mysql:[current LTS tag]
+    environment:
+      MYSQL_ROOT_PASSWORD: lucid
+    ports: ["3307:3306"]

@@ -1,0 +1,5 @@
+3
+Caught: Wanted 9, have 5
+finally always runs
+Division by zero
+TypeError caught

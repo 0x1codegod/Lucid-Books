@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Bubbling</title></head>
+<body>
+  <div id="outer"><button id="inner">Click me</button></div>
+  <script>
+    const outer = document.getElementById("outer");
+    const inner = document.getElementById("inner");
+
+    outer.addEventListener("click", () => console.log("outer (bubbling)"));
+    outer.addEventListener("click", () => console.log("outer (capturing)"), true);
+    inner.addEventListener("click", () => console.log("inner"));
+  </script>
+</body>
+</html>

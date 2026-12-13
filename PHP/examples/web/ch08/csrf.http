@@ -1,0 +1,3 @@
+POST /web/ch08/csrf.php csrf=guessed
+GET /web/ch08/csrf.php
+POST /web/ch08/csrf.php csrf={csrf}

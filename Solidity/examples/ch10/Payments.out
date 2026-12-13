@@ -1,0 +1,23 @@
+> deploy Payments from alice
+  ok: Payments is now "payments"
+> deploy Stubborn from alice
+  ok: Stubborn is now "stubborn"
+> send payments from bob with 1.0 ether
+  ok
+  event Received(from=bob, amount=1000000000000000000)
+> raw call 0xdeadbeef to payments from bob with 1.0 ether
+  ok
+  event FallbackCalled(from=bob, amount=1000000000000000000, data=0xdeadbeef)
+> raw call 0xdeadbeef to payments from bob
+  ok
+  event FallbackCalled(from=bob, amount=0, data=0xdeadbeef)
+> payments.pay(carol) from bob with 2.0 ether
+  ok
+> payments.pay(stubborn) from bob with 2.0 ether
+  reverted: Error("payment failed")
+> send stubborn from bob with 1.0 ether
+  reverted (no reason given)
+> balance of payments
+  = 2.0 ether
+> balance of carol
+  = 102.0 ether

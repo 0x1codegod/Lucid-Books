@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Product list</title></head>
+<body>
+  <h1>Products</h1>
+  <ul id="products"><li>Loading...</li></ul>
+  <script>
+    async function showProducts() {
+      const list = document.getElementById("products");
+      try {
+        const response = await fetch("/data/products.json");
+        if (!response.ok) throw new Error(`Server said ${response.status}`);
+        const products = await response.json();
+        list.replaceChildren();
+        for (const p of products) {
+          const li = document.createElement("li");
+          li.textContent = `${p.name} - ${p.price} naira${p.inStock ? "" : " (sold out)"}`;
+          list.append(li);
+        }
+      } catch (error) {
+        list.textContent = "Could not load products: " + error.message;
+      }
+    }
+    showProducts();
+  </script>
+</body>
+</html>

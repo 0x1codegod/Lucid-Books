@@ -1,0 +1,3 @@
+compile Diamond.sol
+deploy C
+call c.who

@@ -1,0 +1,22 @@
+> deploy OpenVault from alice
+  ok: OpenVault is now "open"
+> send open from alice with 4.0 ether
+  ok
+> open.initialize() from alice
+  ok
+> open.initialize() from carol
+  ok
+> open.sweep() from alice
+  reverted: Error("not the owner")
+> open.sweep() from carol
+  ok
+> balance of open
+  = 0.0 ether
+> deploy ClosedVault from alice
+  ok: ClosedVault is now "closed"
+> send closed from alice with 4.0 ether
+  ok
+> closed.sweep() from carol
+  reverted: Error("not the owner")
+> balance of closed
+  = 4.0 ether

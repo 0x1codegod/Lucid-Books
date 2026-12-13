@@ -1,0 +1,12 @@
+> deploy Balances from alice
+  ok: Balances is now "balances"
+> balances.balances(alice) from alice
+  = 0
+> balances.set(alice, 500) from alice
+  ok
+> balances.balances(alice) from alice
+  = 500
+> balances.reset(alice) from alice
+  ok
+> balances.balances(alice) from alice
+  = 0

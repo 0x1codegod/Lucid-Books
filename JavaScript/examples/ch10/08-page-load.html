@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>Page load events</title>
+  <script>
+    console.log("1. script in head runs (page not built yet):", document.body === null);
+    document.addEventListener("DOMContentLoaded", () => console.log("2. DOMContentLoaded: the HTML is ready"));
+    window.addEventListener("load", () => console.log("3. load: images and styles are done too"));
+  </script>
+</head>
+<body><h1>Load order</h1></body>
+</html>

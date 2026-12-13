@@ -1,0 +1,10 @@
+Array
+(
+    [id] => 1
+    [first_name] => Amaka
+    [city] => Abuja
+)
+{"1":"Amaka","2":"Tunde"}
+int(14)
+bool(false)
+Customer Amaka

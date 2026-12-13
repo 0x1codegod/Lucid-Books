@@ -1,0 +1,10 @@
+> deploy Dog from alice
+  ok: Dog is now "dog"
+> deploy Cat from alice
+  ok: Cat is now "cat"
+> deploy Zoo from alice
+  ok: Zoo is now "zoo"
+> zoo.listen(dog) from alice
+  = "Woof"
+> zoo.listen(cat) from alice
+  = "Meow"

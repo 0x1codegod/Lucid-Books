@@ -1,0 +1,9 @@
++----------+---------------+------+-----+---------+----------------+
+| Field    | Type          | Null | Key | Default | Extra          |
++----------+---------------+------+-----+---------+----------------+
+| id       | int unsigned  | NO   | PRI | NULL    | auto_increment |
+| name     | varchar(100)  | NO   |     | NULL    |                |
+| category | varchar(30)   | NO   |     | NULL    |                |
+| price    | decimal(10,2) | NO   |     | NULL    |                |
+| stock    | int unsigned  | NO   |     | 0       |                |
++----------+---------------+------+-----+---------+----------------+

@@ -1,0 +1,6 @@
+compile Counter.sol
+deploy Counter from alice
+call counter.count
+tx counter.increment from bob gas
+tx counter.increment from carol
+call counter.count

@@ -1,0 +1,2 @@
+warning 9207: 'transfer' is deprecated and scheduled for removal. Use 'call{value: <amount>}("")' instead.
+warning 9207: 'send' is deprecated and scheduled for removal. Use 'call{value: <amount>}("")' instead.

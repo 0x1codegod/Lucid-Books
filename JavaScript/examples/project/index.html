@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucid Tasks</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Lucid Tasks</h1>
+    <form id="add-form">
+      <label for="new-task" class="visually-hidden">New task</label>
+      <input id="new-task" type="text" placeholder="What needs doing?" autocomplete="off" required>
+      <button type="submit">Add</button>
+    </form>
+    <ul id="task-list"></ul>
+    <p id="summary"></p>
+    <button id="clear-done" type="button">Clear finished</button>
+  </main>
+</body>
+</html>

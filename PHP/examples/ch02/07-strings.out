@@ -1,0 +1,18 @@
+12 ADA LOVELACE Ada Lovelace
+ada AdA lovelAce
+bool(true)
+bool(true)
+bool(false)
+padded|cba|ababab
+Array
+(
+    [0] => ada
+    [1] => lovelace
+)
+one, two, three
+Tunde paid 012.5 naira (50%)
+1,234,567.89 1.234.567,89
+2 1
+Heredoc: ada lovelace keeps its
+line breaks and variables.
+Nowdoc: $name is not replaced.

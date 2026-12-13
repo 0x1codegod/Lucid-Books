@@ -1,0 +1,21 @@
+compile GasLimit.sol
+say 100 recipients:
+deploy LoopForever as loop100
+tx loop100.signUp [100]
+tx loop100.payoutAll gas
+say 300 recipients:
+deploy LoopForever as loop300
+tx loop300.signUp [300]
+tx loop300.payoutAll gas
+say 1000 recipients (this test gives every transaction 15 million gas):
+deploy LoopForever as loop1000
+tx loop1000.signUp [1000]
+tx loop1000.payoutAll gas
+say Paged: the same 1000 recipients, 250 per transaction.
+deploy PagedPayout as paged
+tx paged.signUp [1000]
+tx paged.payoutBatch [250] gas
+tx paged.payoutBatch [250] gas
+tx paged.payoutBatch [250] gas
+tx paged.payoutBatch [250] gas
+call paged.next

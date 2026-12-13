@@ -1,0 +1,10 @@
+> deploy TimeWindow from alice
+  ok: TimeWindow is now "timewindow"
+> timewindow.hit(1, 2) from alice
+  reverted: Error("outside the window")
+> timewindow.hit(1, 2) from alice
+  reverted: Error("outside the window")
+> timewindow.hit(1, 4000000000) from alice
+  ok
+> timewindow.hits() from alice
+  = 1

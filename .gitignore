@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# build scratch (the finished PDFs in each book folder ARE committed)
+build/
+
+# secrets and local files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+*.zip
+
+# The books themselves are for sale and are NOT published here.
+# Finished PDFs:
+*.pdf
+Foundations/*.pdf
+JavaScript/*.pdf
+MySQL/*.pdf
+PHP/*.pdf
+Solidity/*.pdf
+# Manuscripts (book text):
+Foundations/book/
+JavaScript/book/
+MySQL/book/
+PHP/book/
+Solidity/book/

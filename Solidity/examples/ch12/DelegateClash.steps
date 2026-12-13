@@ -1,0 +1,10 @@
+compile DelegateClash.sol
+deploy Logic as logic
+deploy GoodProxy ["@logic"] as good
+deploy BadProxy ["@logic"] as bad
+raw good 0x60fe47b10000000000000000000000000000000000000000000000000000000000000007
+call good.value
+call good.logic
+raw bad 0x60fe47b10000000000000000000000000000000000000000000000000000000000000007
+call bad.value
+call bad.logic

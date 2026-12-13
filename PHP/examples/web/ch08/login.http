@@ -1,0 +1,4 @@
+GET /web/ch08/login.php
+POST /web/ch08/login.php password=guess
+POST /web/ch08/login.php password=choose-a-long-random-password
+GET /web/ch08/login.php

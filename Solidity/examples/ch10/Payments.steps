@@ -1,0 +1,11 @@
+compile Payments.sol
+deploy Payments
+deploy Stubborn
+send payments value 1 ether from bob
+raw payments 0xdeadbeef value 1 ether from bob
+raw payments 0xdeadbeef from bob
+tx payments.pay ["@carol"] value 2 ether from bob
+tx payments.pay ["@stubborn"] value 2 ether from bob
+send stubborn value 1 ether from bob
+balance payments
+balance carol

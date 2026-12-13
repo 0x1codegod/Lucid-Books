@@ -1,0 +1,9 @@
+compile Globals.sol
+deploy Globals
+call globals.sender from bob
+call globals.now_
+call globals.blockNumber
+call globals.chain
+call globals.origin from carol
+call globals.hash ["lucid"]
+call globals.paid from alice value 2 ether

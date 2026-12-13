@@ -1,0 +1,12 @@
+compile AccessControl.sol
+deploy OpenVault as open from alice
+send open value 4 ether from alice
+tx open.initialize from alice
+tx open.initialize from carol
+tx open.sweep from alice
+tx open.sweep from carol
+balance open
+deploy ClosedVault as closed from alice
+send closed value 4 ether from alice
+tx closed.sweep from carol
+balance closed

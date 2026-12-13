@@ -1,0 +1,25 @@
+compile Reentrancy.sol
+say The victim: a bank holding 10 ether that belongs to Alice and Bob.
+deploy VulnerableBank as bank
+tx bank.deposit value 5 ether from alice
+tx bank.deposit value 5 ether from bob
+deploy ReentrancyAttacker ["@bank"] as attacker from carol
+tx attacker.attack value 1 ether from carol
+balance bank
+balance attacker
+call attacker.reentries
+say Alice tries to take her own money out:
+tx bank.withdraw from alice
+say The same attack against the fixed versions:
+deploy SafeBank as safebank
+tx safebank.deposit value 5 ether from alice
+tx safebank.deposit value 5 ether from bob
+deploy ReentrancyAttacker ["@safebank"] as attacker2 from carol
+tx attacker2.attack value 1 ether from carol
+balance safebank
+deploy GuardedBank as guarded
+tx guarded.deposit value 5 ether from alice
+tx guarded.deposit value 5 ether from bob
+deploy ReentrancyAttacker ["@guarded"] as attacker3 from carol
+tx attacker3.attack value 1 ether from carol
+balance guarded

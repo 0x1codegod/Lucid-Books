@@ -1,0 +1,9 @@
+[ 'notebook', 'pen', 'lamp' ]
+[ 800, 150, 6500 ]
+[ [ 'notebook', 800 ], [ 'pen', 150 ], [ 'lamp', 6500 ] ]
+notebook: 800
+pen: 150
+lamp: 6500
+for...in key: notebook
+for...in key: pen
+for...in key: lamp

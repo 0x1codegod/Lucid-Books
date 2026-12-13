@@ -1,0 +1,45 @@
+# The victim: a bank holding 10 ether that belongs to Alice and Bob.
+> deploy VulnerableBank from alice
+  ok: VulnerableBank is now "bank"
+> bank.deposit() from alice with 5.0 ether
+  ok
+> bank.deposit() from bob with 5.0 ether
+  ok
+> deploy ReentrancyAttacker(bank) from carol
+  ok: ReentrancyAttacker is now "attacker"
+> attacker.attack() from carol with 1.0 ether
+  ok
+> balance of bank
+  = 0.0 ether
+> balance of attacker
+  = 11.0 ether
+> attacker.reentries() from alice
+  = 10
+# Alice tries to take her own money out:
+> bank.withdraw() from alice
+  reverted: Error("send failed")
+# The same attack against the fixed versions:
+> deploy SafeBank from alice
+  ok: SafeBank is now "safebank"
+> safebank.deposit() from alice with 5.0 ether
+  ok
+> safebank.deposit() from bob with 5.0 ether
+  ok
+> deploy ReentrancyAttacker(safebank) from carol
+  ok: ReentrancyAttacker is now "attacker2"
+> attacker2.attack() from carol with 1.0 ether
+  reverted: Error("send failed")
+> balance of safebank
+  = 10.0 ether
+> deploy GuardedBank from alice
+  ok: GuardedBank is now "guarded"
+> guarded.deposit() from alice with 5.0 ether
+  ok
+> guarded.deposit() from bob with 5.0 ether
+  ok
+> deploy ReentrancyAttacker(guarded) from carol
+  ok: ReentrancyAttacker is now "attacker3"
+> attacker3.attack() from carol with 1.0 ether
+  reverted: Error("send failed")
+> balance of guarded
+  = 10.0 ether

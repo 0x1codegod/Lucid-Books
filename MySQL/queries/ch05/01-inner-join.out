@@ -1,0 +1,18 @@
++----------+------------+-----------+------------+-----------+
+| order_id | first_name | last_name | ordered_on | status    |
++----------+------------+-----------+------------+-----------+
+|        1 | Amaka      | Obi       | 2026-01-05 | delivered |
+|        2 | Tunde      | Bello     | 2026-01-12 | delivered |
+|        3 | Amaka      | Obi       | 2026-02-03 | delivered |
+|        4 | Chidi      | Eze       | 2026-02-14 | cancelled |
+|        5 | Fatima     | Yusuf     | 2026-02-20 | delivered |
+|        6 | Ngozi      | Okafor    | 2026-03-01 | delivered |
+|        7 | Tunde      | Bello     | 2026-03-09 | shipped   |
+|        8 | Emeka      | Nwosu     | 2026-03-15 | delivered |
+|        9 | Zainab     | Musa      | 2026-04-02 | pending   |
+|       10 | Seyi       | Adeyemi   | 2026-04-11 | delivered |
+|       11 | Amaka      | Obi       | 2026-04-20 | shipped   |
+|       12 | Ibrahim    | Sani      | 2026-05-04 | pending   |
+|       13 | Ngozi      | Okafor    | 2026-05-10 | delivered |
+|       14 | Kelechi    | Ibe       | 2026-05-18 | delivered |
++----------+------------+-----------+------------+-----------+

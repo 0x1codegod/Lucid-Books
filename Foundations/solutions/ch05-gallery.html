@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery</title>
+  <style>
+    * { box-sizing: border-box; }
+    .gallery {
+      display: grid;
+      gap: 1rem;
+      margin: 1rem;
+      padding: 0;
+      list-style: none;
+    }
+    .gallery li { padding: 2rem; text-align: center; background: #dbeafe; }
+    @media (min-width: 500px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 800px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+</head>
+<body>
+  <h1>Gallery exercise</h1>
+  <ul class="gallery">
+    <li>One</li><li>Two</li><li>Three</li>
+    <li>Four</li><li>Five</li><li>Six</li>
+  </ul>
+</body>
+</html>

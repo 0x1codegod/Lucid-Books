@@ -1,0 +1,7 @@
+compile Balances.sol
+deploy Balances
+call balances.balances ["@alice"]
+tx balances.set ["@alice", 500]
+call balances.balances ["@alice"]
+tx balances.reset ["@alice"]
+call balances.balances ["@alice"]

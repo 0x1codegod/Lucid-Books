@@ -1,0 +1,12 @@
+compile TodoList.sol
+deploy TodoList
+tx todolist.add ["Buy data bundle"] from alice
+tx todolist.add ["Read chapter 3"] from alice
+tx todolist.add ["Call mum"] from bob
+call todolist.count ["@alice"]
+call todolist.count ["@bob"]
+call todolist.get ["@alice", 1]
+tx todolist.complete [1] from alice
+call todolist.get ["@alice", 1]
+call todolist.openCount ["@alice"]
+tx todolist.complete [5] from alice

@@ -1,0 +1,6 @@
+got A
+caught: network down
+all: [ 'x', 'y', 'z' ]
+[ 'fulfilled', 'rejected' ]
+race: fast
+any: yes

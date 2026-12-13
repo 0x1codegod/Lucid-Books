@@ -1,0 +1,36 @@
+GET /web/project/index.php
+-> 200
+Set-Cookie: PHPSESSID=<id>; path=/
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lucid Catalogue</title></head><body><h1>Lucid Catalogue</h1><form method="get"><input name="q" value=""><button>Search</button></form><table><tr><td>Notebook A5</td><td>Stationery</td><td>800.00</td><td>120</td></tr><tr><td>Ballpoint Pen</td><td>Stationery</td><td>150.00</td><td>400</td></tr><tr><td>Desk Lamp</td><td>Home</td><td>6,500.00</td><td>25</td></tr><tr><td>USB Flash Drive 32GB</td><td>Electronics</td><td>4,200.00</td><td>60</td></tr><tr><td>Wireless Mouse</td><td>Electronics</td><td>7,800.00</td><td>40</td></tr></table><p>Page 1 of 3 (12 products) · <a href="add.php">Add a product</a></p></body></html>
+
+GET /web/project/index.php?page=3
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lucid Catalogue</title></head><body><h1>Lucid Catalogue</h1><form method="get"><input name="q" value=""><button>Search</button></form><table><tr><td>Coffee Mug</td><td>Home</td><td>2,500.00</td><td>70</td></tr><tr><td>Notebook A4</td><td>Stationery</td><td>1,100.00</td><td>100</td></tr></table><p>Page 3 of 3 (12 products) · <a href="add.php">Add a product</a></p></body></html>
+
+GET /web/project/index.php?q=note
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lucid Catalogue</title></head><body><h1>Lucid Catalogue</h1><form method="get"><input name="q" value="note"><button>Search</button></form><table><tr><td>Notebook A5</td><td>Stationery</td><td>800.00</td><td>120</td></tr><tr><td>Notebook A4</td><td>Stationery</td><td>1,100.00</td><td>100</td></tr></table><p>Page 1 of 1 (2 products) · <a href="add.php">Add a product</a></p></body></html>
+
+GET /web/project/index.php?q=zzz
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lucid Catalogue</title></head><body><h1>Lucid Catalogue</h1><form method="get"><input name="q" value="zzz"><button>Search</button></form><table><tr><td>No products match "zzz".</td></tr></table><p>Page 1 of 1 (0 products) · <a href="add.php">Add a product</a></p></body></html>
+
+POST /web/project/add.php name=Hacker&category=Home&price=1&stock=1
+-> 403
+Forbidden
+
+GET /web/project/add.php
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Add a product</title></head><body><h1>Add a product</h1><form method="post"><input type="hidden" name="csrf" value="<token>"><input name="name" value=""><select name="category"><option>Stationery</option><option>Electronics</option><option>Home</option><option>Bags</option></select><input name="price" value=""><input name="stock" value="0"><button>Save</button></form></body></html>
+
+POST /web/project/add.php csrf={csrf}&name=&category=Toys&price=abc&stock=-1
+-> 422
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Add a product</title></head><body><h1>Add a product</h1><p class="error" data-field="name">Name is required (80 characters at most).</p><p class="error" data-field="category">Choose a category from the list.</p><p class="error" data-field="price">Price must be a number, zero or more.</p><p class="error" data-field="stock">Stock must be a whole number, zero or more.</p><form method="post"><input type="hidden" name="csrf" value="<token>"><input name="name" value=""><select name="category"><option>Stationery</option><option>Electronics</option><option>Home</option><option>Bags</option></select><input name="price" value="abc"><input name="stock" value="-1"><button>Save</button></form></body></html>
+
+POST /web/project/add.php csrf={csrf}&name=Stapler&category=Stationery&price=950&stock=12
+-> 303
+Location: /web/project/index.php
+
+GET /web/project/index.php?q=stap
+-> 200
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lucid Catalogue</title></head><body><h1>Lucid Catalogue</h1><p class="flash">Added &quot;Stapler&quot;.</p><form method="get"><input name="q" value="stap"><button>Search</button></form><table><tr><td>Stapler</td><td>Stationery</td><td>950.00</td><td>12</td></tr></table><p>Page 1 of 1 (1 products) · <a href="add.php">Add a product</a></p></body></html>

@@ -1,0 +1,14 @@
+int(8)
+string(2) "53"
+float(5)
+int(42)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(false)
+string(2) "12"
+float(1000)
+int(26)
+int(7)
+TypeError: Unsupported operand types: string + int

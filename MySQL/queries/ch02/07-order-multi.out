@@ -1,0 +1,16 @@
++-------------+----------------------+----------+
+| category    | name                 |    price |
++-------------+----------------------+----------+
+| Bags        | Backpack             | 18500.00 |
+| Electronics | Laptop Stand         | 12500.00 |
+| Electronics | Wireless Mouse       |  7800.00 |
+| Electronics | USB Flash Drive 32GB |  4200.00 |
+| Electronics | Phone Charger        |  3500.00 |
+| Home        | Desk Lamp            |  6500.00 |
+| Home        | Water Bottle         |  3000.00 |
+| Home        | Coffee Mug           |  2500.00 |
+| Stationery  | Highlighter Set      |  1200.00 |
+| Stationery  | Notebook A4          |  1100.00 |
+| Stationery  | Notebook A5          |   800.00 |
+| Stationery  | Ballpoint Pen        |   150.00 |
++-------------+----------------------+----------+

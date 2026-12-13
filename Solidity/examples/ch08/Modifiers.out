@@ -1,0 +1,19 @@
+> deploy Modifiers from alice
+  ok: Modifiers is now "modifiers"
+> modifiers.bump(5) from bob
+  ok
+  event Trace(step="bump: before")
+  event Trace(step="body")
+  event Trace(step="bump: after")
+> modifiers.bump(0) from bob
+  reverted: Error("must be positive")
+> modifiers.pause() from bob
+  reverted: Error("not the owner")
+> modifiers.pause() from alice
+  ok
+> modifiers.bump(1) from bob
+  reverted: Error("paused")
+> modifiers.unpause() from alice
+  ok
+> modifiers.counter() from alice
+  = 5

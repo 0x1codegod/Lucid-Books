@@ -1,0 +1,10 @@
+0 -> false
+"" -> false
+"0" -> true
+null -> false
+undefined -> false
+NaN -> false
+[] -> true
+{} -> true
+"false" -> true
+-1 -> true

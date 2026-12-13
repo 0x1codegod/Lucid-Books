@@ -1,0 +1,26 @@
+> deploy DataLocations from alice
+  ok: DataLocations is now "datalocations"
+> datalocations.numbers(0) from alice
+  = 1
+> datalocations.changeCopy() from alice
+  = [99, 2, 3]
+> datalocations.numbers(0) from alice
+  = 1
+> datalocations.changeStored() from alice
+  ok
+> datalocations.numbers(0) from alice
+  = 99
+> datalocations.sum([10, 20, 30]) from alice
+  = 60
+> datalocations.squares(4) from alice
+  = [1, 4, 9, 16]
+> datalocations.push(7) from alice
+  ok
+> datalocations.length() from alice
+  = 4
+> datalocations.numbers(3) from alice
+  = 7
+> datalocations.pop() from alice
+  ok
+> datalocations.numbers(3) from alice
+  reverted (no reason given)

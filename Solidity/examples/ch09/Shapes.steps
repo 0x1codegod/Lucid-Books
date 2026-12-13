@@ -1,0 +1,9 @@
+compile Shapes.sol
+deploy Rectangle [3, 4] as rect
+deploy Square [5] as square
+call rect.describe
+call square.describe
+tx square.rename
+call square.describe
+deploy Surveyor as surveyor
+call surveyor.totalArea [["@rect", "@square"]]

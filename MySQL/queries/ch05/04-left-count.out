@@ -1,0 +1,15 @@
++------------+-------------+
+| first_name | order_count |
++------------+-------------+
+| Amaka      |           3 |
+| Ngozi      |           2 |
+| Tunde      |           2 |
+| Chidi      |           1 |
+| Emeka      |           1 |
+| Fatima     |           1 |
+| Ibrahim    |           1 |
+| Kelechi    |           1 |
+| Seyi       |           1 |
+| Zainab     |           1 |
+| Ada        |           0 |
++------------+-------------+

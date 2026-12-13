@@ -1,0 +1,5 @@
+GET /web/ch08/signup.php
+POST /web/ch08/signup.php name=&email=nope&age=9
+POST /web/ch08/signup.php name=Ada&email=ada%40example.com&age=24
+GET /web/ch08/signup.php
+GET /web/ch08/signup.php

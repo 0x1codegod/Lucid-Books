@@ -1,0 +1,16 @@
+> deploy Rectangle(3, 4) from alice
+  ok: Rectangle is now "rect"
+> deploy Square(5) from alice
+  ok: Square is now "square"
+> rect.describe() from alice
+  = "Rectangle with area 12"
+> square.describe() from alice
+  = "Rectangle with area 25"
+> square.rename() from alice
+  ok
+> square.describe() from alice
+  = "Square with area 25"
+> deploy Surveyor from alice
+  ok: Surveyor is now "surveyor"
+> surveyor.totalArea([rect, square]) from alice
+  = 37

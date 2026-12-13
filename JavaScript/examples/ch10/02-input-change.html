@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>input vs change</title></head>
+<body>
+  <input id="name" type="text" placeholder="Your name">
+  <p id="out"></p>
+  <script>
+    const field = document.getElementById("name");
+    field.addEventListener("input", () => console.log("input:", field.value));
+    field.addEventListener("change", () => {
+      field.value = field.value.toUpperCase();
+      console.log("change:", field.value);
+    });
+  </script>
+</body>
+</html>

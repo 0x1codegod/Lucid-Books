@@ -1,0 +1,5 @@
+compile ch05-Auction.sol
+deploy Auction [3600]
+call auction.isOpen
+warp 3600
+call auction.isOpen

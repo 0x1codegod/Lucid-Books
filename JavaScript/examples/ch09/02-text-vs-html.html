@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>textContent vs innerHTML</title></head>
+<body>
+  <p id="a"></p>
+  <p id="b"></p>
+  <script>
+    const input = "<b>Hello</b>";
+    const a = document.getElementById("a");
+    const b = document.getElementById("b");
+
+    a.textContent = input;     // treated as plain text: safe
+    b.innerHTML = input;       // treated as HTML: dangerous with user input
+
+    console.log("A shows:", a.textContent);
+    console.log("B shows:", b.textContent);
+    console.log("A has a <b> element:", a.querySelector("b") !== null);
+    console.log("B has a <b> element:", b.querySelector("b") !== null);
+  </script>
+</body>
+</html>

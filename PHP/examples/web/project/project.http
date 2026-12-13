@@ -1,0 +1,9 @@
+GET /web/project/index.php
+GET /web/project/index.php?page=3
+GET /web/project/index.php?q=note
+GET /web/project/index.php?q=zzz
+POST /web/project/add.php name=Hacker&category=Home&price=1&stock=1
+GET /web/project/add.php
+POST /web/project/add.php csrf={csrf}&name=&category=Toys&price=abc&stock=-1
+POST /web/project/add.php csrf={csrf}&name=Stapler&category=Stationery&price=950&stock=12
+GET /web/project/index.php?q=stap

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Creating elements</title></head>
+<body>
+  <ul id="list"><li>Bread</li><li>Milk</li></ul>
+  <script>
+    const list = document.getElementById("list");
+
+    const eggs = document.createElement("li");
+    eggs.textContent = "Eggs";
+    list.append(eggs);                       // add at the end
+
+    const rice = document.createElement("li");
+    rice.textContent = "Rice";
+    list.prepend(rice);                      // add at the start
+
+    list.children[1].after("(after Bread)");  // text is allowed too
+    list.querySelector("li:last-child").before(document.createElement("hr"));
+    console.log(list.innerHTML);
+
+    list.children[2].replaceWith(Object.assign(document.createElement("li"), { textContent: "Garri" }));
+    list.querySelector("hr").remove();
+    console.log(list.innerHTML);
+
+    const copy = list.firstElementChild.cloneNode(true);
+    copy.textContent = "Rice (copy)";
+    list.append(copy);
+    console.log(list.children.length);
+  </script>
+</body>
+</html>

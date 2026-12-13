@@ -1,0 +1,16 @@
+fill #new-task Buy garri
+press #new-task Enter
+fill #new-task Call Mama
+press #new-task Enter
+fill #new-task <b>Not bold</b>
+press #new-task Enter
+print #summary
+click li:nth-child(1) input
+click li:nth-child(2) .delete
+print #task-list
+print #summary
+reload
+print #task-list
+shot tasks
+click #clear-done
+print #summary

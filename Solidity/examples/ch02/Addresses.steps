@@ -1,0 +1,7 @@
+compile Addresses.sol
+deploy Addresses from alice
+call addresses.balanceOf ["@bob"]
+call addresses.myBalance
+call addresses.isContract ["@bob"]
+call addresses.isContract ["@addresses"]
+call addresses.whoCalled from carol

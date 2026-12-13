@@ -1,0 +1,34 @@
+GET /web/ch12/api.php
+-> 200
+Content-Type: application/json
+{"data":[{"id":1,"name":"Notebook A5","price":800},{"id":2,"name":"Ballpoint Pen","price":150},{"id":3,"name":"Desk Lamp","price":6500}]}
+
+GET /web/ch12/api.php?id=3
+-> 200
+Content-Type: application/json
+{"data":{"id":3,"name":"Desk Lamp","category":"Home","price":6500,"stock":25}}
+
+GET /web/ch12/api.php?id=999
+-> 404
+Content-Type: application/json
+{"error":"Product not found"}
+
+POST /web/ch12/api.php (JSON)
+-> 201
+Content-Type: application/json
+{"data":{"id":13,"name":"Stapler","price":950}}
+
+POST /web/ch12/api.php (JSON)
+-> 422
+Content-Type: application/json
+{"error":"Validation failed","fields":{"name":"Required","price":"Must be zero or more"}}
+
+POST /web/ch12/api.php (JSON)
+-> 400
+Content-Type: application/json
+{"error":"Invalid JSON"}
+
+POST /web/ch12/api.php name=form
+-> 415
+Content-Type: application/json
+{"error":"Send JSON"}

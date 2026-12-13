@@ -1,0 +1,6 @@
+SyntaxError for "{name: 'Ada'}"
+SyntaxError for "{\"name\": \"Ada\",}"
+SyntaxError for "{'name': 'Ada'}"
+SyntaxError for ""
+SyntaxError for "undefined"
+{ empty: true }

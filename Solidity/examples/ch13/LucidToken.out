@@ -1,0 +1,34 @@
+> deploy LucidToken("Lucid Token", "LUC", 1000000000000000000000) from alice
+  ok: LucidToken is now "token"
+  event Transfer(from=0x0000…0000, to=alice, value=1000000000000000000000)
+> token.name() from alice
+  = "Lucid Token"
+> token.totalSupply() from alice
+  = 1000000000000000000000
+> token.balanceOf(alice) from alice
+  = 1000000000000000000000
+> token.transfer(bob, 100000000000000000000) from alice
+  ok
+  event Transfer(from=alice, to=bob, value=100000000000000000000)
+> token.transfer(bob, 5000000000000000000000) from alice
+  reverted: InsufficientBalance(alice, 900000000000000000000, 5000000000000000000000)
+> token.transfer(0x0000…0000, 1000000000000000000) from alice
+  reverted: InvalidReceiver(0x0000…0000)
+# Alice lets Bob spend up to 50 tokens on her behalf.
+> token.approve(bob, 50000000000000000000) from alice
+  ok
+  event Approval(owner=alice, spender=bob, value=50000000000000000000)
+> token.allowance(alice, bob) from alice
+  = 50000000000000000000
+> token.transferFrom(alice, carol, 30000000000000000000) from bob
+  ok
+  event Transfer(from=alice, to=carol, value=30000000000000000000)
+> token.allowance(alice, bob) from alice
+  = 20000000000000000000
+> token.transferFrom(alice, carol, 30000000000000000000) from bob
+  reverted: InsufficientAllowance(bob, 20000000000000000000, 30000000000000000000)
+> token.burn(10000000000000000000) from carol
+  ok
+  event Transfer(from=carol, to=0x0000…0000, value=10000000000000000000)
+> token.totalSupply() from alice
+  = 990000000000000000000

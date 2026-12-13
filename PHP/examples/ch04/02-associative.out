@@ -1,0 +1,17 @@
+Ngozi is 20
+name = Ngozi
+age = 20
+level = 200
+bool(true)
+bool(false)
+Array
+(
+    [0] => name
+    [1] => age
+    [2] => level
+)
+Array
+(
+    [1] => a
+    [2] => b
+)

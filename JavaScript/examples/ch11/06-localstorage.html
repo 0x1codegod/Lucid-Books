@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>localStorage</title></head>
+<body>
+  <script>
+    localStorage.clear();
+    const settings = { theme: "dark", fontSize: 18 };
+    localStorage.setItem("settings", JSON.stringify(settings));   // storage keeps TEXT only
+
+    const raw = localStorage.getItem("settings");
+    console.log(typeof raw, raw);
+    const back = JSON.parse(raw);
+    console.log(back.theme, back.fontSize + 2);
+    console.log(localStorage.getItem("nothing"));                 // null when missing
+
+    localStorage.removeItem("settings");
+    console.log(localStorage.length);
+  </script>
+</body>
+</html>

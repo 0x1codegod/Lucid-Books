@@ -1,0 +1,12 @@
+> deploy Addresses from alice
+  ok: Addresses is now "addresses"
+> addresses.balanceOf(bob) from alice
+  = 100000000000000000000
+> addresses.myBalance() from alice
+  = 0
+> addresses.isContract(bob) from alice
+  = false
+> addresses.isContract(addresses) from alice
+  = true
+> addresses.whoCalled() from carol
+  = [carol, addresses]

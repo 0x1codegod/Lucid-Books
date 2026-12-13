@@ -1,0 +1,3 @@
+I only exist in this block
+var ignores blocks
+ReferenceError: inside is not defined

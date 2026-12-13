@@ -1,0 +1,7 @@
+ok     - contributions are added up per backer and in total
+ok     - the contract always holds exactly what has been raised, until someone collects
+ok     - a contribution in the very last second is accepted, one second later is not
+ok     - only the creator can claim, and only when the goal is met
+ok     - a greedy backer cannot refund twice by re-entering
+
+5 passed, 0 failed

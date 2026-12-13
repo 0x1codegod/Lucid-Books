@@ -1,0 +1,18 @@
+> deploy Logic from alice
+  ok: Logic is now "logic"
+> deploy GoodProxy(logic) from alice
+  ok: GoodProxy is now "good"
+> deploy BadProxy(logic) from alice
+  ok: BadProxy is now "bad"
+> raw call 0x60fe47b10000000000000000000000000000000000000000000000000000000000000007 to good from alice
+  ok
+> good.value() from alice
+  = 7
+> good.logic() from alice
+  = logic
+> raw call 0x60fe47b10000000000000000000000000000000000000000000000000000000000000007 to bad from alice
+  ok
+> bad.value() from alice
+  = 0
+> bad.logic() from alice
+  = 0x0000…0007

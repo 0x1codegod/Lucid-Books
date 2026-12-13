@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Event delegation</title></head>
+<body>
+  <ul id="list"><li>Bread</li><li>Milk</li></ul>
+  <button id="add">Add Eggs</button>
+  <script>
+    const list = document.getElementById("list");
+
+    // ONE listener on the parent handles every li, even ones added later
+    list.addEventListener("click", (event) => {
+      const item = event.target.closest("li");
+      if (item) console.log("clicked", item.textContent);
+    });
+
+    document.getElementById("add").addEventListener("click", () => {
+      const li = document.createElement("li");
+      li.textContent = "Eggs";
+      list.append(li);
+    });
+  </script>
+</body>
+</html>

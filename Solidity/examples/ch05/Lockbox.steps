@@ -1,0 +1,13 @@
+compile Lockbox.sol
+deploy Lockbox [3600] value 0 ether from alice
+deploy Lockbox [3600] value 2 ether from alice
+call lockbox.owner
+call lockbox.MIN_DEPOSIT
+call lockbox.timeLeft
+balance lockbox
+tx lockbox.withdraw from bob
+tx lockbox.withdraw from alice
+warp 3601
+call lockbox.timeLeft
+tx lockbox.withdraw from alice
+balance lockbox

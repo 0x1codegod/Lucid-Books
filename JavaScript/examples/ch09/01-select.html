@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Selecting elements</title></head>
+<body>
+  <h1 id="title">Shopping list</h1>
+  <ul id="list">
+    <li class="item">Bread</li>
+    <li class="item done">Milk</li>
+    <li class="item">Eggs</li>
+  </ul>
+  <script>
+    const title = document.getElementById("title");
+    console.log(title.textContent);
+
+    const first = document.querySelector(".item");        // the FIRST match
+    console.log(first.textContent);
+
+    const all = document.querySelectorAll(".item");       // ALL matches
+    console.log(all.length);
+    for (const li of all) console.log("-", li.textContent);
+
+    console.log(document.querySelector("#list > li.done").textContent);
+    console.log(document.querySelector(".missing"));      // null when nothing matches
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+ok     - a deposit is recorded and announced
+ok     - withdrawing returns the ether to the sender
+ok     - withdrawing more than you own reverts with a custom error
+ok     - nobody can touch another person's balance
+ok     - property: deposit then withdraw the same amount always restores the balance
+         first deposit: 24107 gas, second deposit: 7007 gas
+ok     - gas: the first deposit costs more than the second
+
+6 passed, 0 failed

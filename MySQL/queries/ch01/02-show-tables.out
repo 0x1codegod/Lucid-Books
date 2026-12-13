@@ -1,0 +1,8 @@
++----------------------+
+| Tables_in_lucid_shop |
++----------------------+
+| customers            |
+| order_items          |
+| orders               |
+| products             |
++----------------------+

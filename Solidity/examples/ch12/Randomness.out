@@ -1,0 +1,16 @@
+> deploy CoinFlip from alice
+  ok: CoinFlip is now "game"
+> deploy CoinFlipCheat from carol
+  ok: CoinFlipCheat is now "cheat"
+> cheat.cheat(game) from carol
+  ok
+> cheat.cheat(game) from carol
+  ok
+(time moves forward 12 seconds)
+> cheat.cheat(game) from carol
+  ok
+(time moves forward 12 seconds)
+> cheat.cheat(game) from carol
+  ok
+> game.wins() from alice
+  = 4

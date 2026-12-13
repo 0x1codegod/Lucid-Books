@@ -1,0 +1,7 @@
+{
+  name: 'Ada',
+  age: 21,
+  email: 'ada@example.com',
+  greet: [Function: greet]
+}
+Hi, I am Ada

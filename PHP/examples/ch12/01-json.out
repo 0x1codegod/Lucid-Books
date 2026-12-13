@@ -1,0 +1,20 @@
+{"id":1,"name":"Notebook A5","price":800.5,"tags":["paper","school"],"note":null,"inStock":true}
+{
+    "id": 1,
+    "name": "Notebook A5",
+    "price": 800.5,
+    "tags": [
+        "paper",
+        "school"
+    ],
+    "note": null,
+    "inStock": true
+}
+[1,2,3][]{}{"1":"a"}
+"Caf\u00e9 \u20a6" "Café ₦"
+int(2)
+string(1) "5"
+Pen
+NULL
+string(12) "Syntax error"
+JsonException: Syntax error

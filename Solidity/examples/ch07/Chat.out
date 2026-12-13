@@ -1,0 +1,22 @@
+> deploy Chat from alice
+  ok: Chat is now "chat"
+> chat.say("hello?") from alice
+  reverted: Error("join first")
+> chat.join() from alice
+  ok
+  event Joined(who=alice)
+> chat.say("Hello, everyone") from alice
+  ok
+  event Message(from=alice, text="Hello, everyone", sentAt=1800000000)
+> chat.join() from bob
+  ok
+  event Joined(who=bob)
+> chat.say("Welcome, Bob") from alice
+  ok
+  event Message(from=alice, text="Welcome, Bob", sentAt=1800000000)
+> chat.join() from bob
+  reverted: Error("already joined")
+> keccak256("Message(address,string,uint256)")
+  = 0xf504d6d093cda629b6a6f6929ef23e800e682b31aa9517c42e30cc4535efb5be
+> keccak256("Joined(address)")
+  = 0x7073afa60b48e833a1a66ebb442bc8e0d19e9f3cc05f34bdcd1da22c8d87f275

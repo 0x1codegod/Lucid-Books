@@ -1,0 +1,4 @@
+fill #quantity 4
+click button
+wait 300
+print #status

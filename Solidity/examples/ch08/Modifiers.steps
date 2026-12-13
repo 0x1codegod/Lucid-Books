@@ -1,0 +1,9 @@
+compile Modifiers.sol
+deploy Modifiers from alice
+tx modifiers.bump [5] from bob
+tx modifiers.bump [0] from bob
+tx modifiers.pause from bob
+tx modifiers.pause from alice
+tx modifiers.bump [1] from bob
+tx modifiers.unpause from alice
+call modifiers.counter

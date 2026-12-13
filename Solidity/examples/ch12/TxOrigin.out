@@ -1,0 +1,15 @@
+> deploy PhishableWallet from alice with 5.0 ether
+  ok: PhishableWallet is now "bad"
+> deploy SafeWallet from alice with 5.0 ether
+  ok: SafeWallet is now "good"
+> deploy Phisher from carol
+  ok: Phisher is now "phisher"
+# Alice is tricked into calling the Phisher.
+> phisher.claimFreeToken(bad) from alice
+  ok
+> balance of bad
+  = 0.0 ether
+> phisher.claimFreeToken(good) from alice
+  reverted: Error("not the owner")
+> balance of good
+  = 5.0 ether

@@ -1,0 +1,10 @@
+compile Randomness.sol
+deploy CoinFlip as game
+deploy CoinFlipCheat as cheat from carol
+tx cheat.cheat ["@game"] from carol
+tx cheat.cheat ["@game"] from carol
+warp 12
+tx cheat.cheat ["@game"] from carol
+warp 12
+tx cheat.cheat ["@game"] from carol
+call game.wins

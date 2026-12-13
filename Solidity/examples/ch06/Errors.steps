@@ -1,0 +1,14 @@
+compile Errors.sol
+deploy Errors from alice
+tx errors.deposit from alice value 1 ether
+tx errors.deposit from alice
+tx errors.withdraw ["2 ether"] from alice
+tx errors.withdraw ["0.4 ether"] from alice
+call errors.balance ["@alice"]
+call errors.inverse [0]
+call errors.inverse [8]
+tx errors.mustBePositive [0]
+call errors.neverThirteen [13]
+deploy Caller as caller
+call caller.tryInverse ["@errors", 0]
+call caller.tryInverse ["@errors", 5]

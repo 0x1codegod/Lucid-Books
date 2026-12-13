@@ -1,0 +1,3 @@
+DivisionByZeroError: Division by zero
+Error: Call to undefined function undefined_function()
+The script keeps going.

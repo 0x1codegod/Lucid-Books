@@ -1,0 +1,6 @@
+compile ch04-Calculator.sol
+deploy Calculator
+call calculator.add [2, 3]
+call calculator.subtract [3, 5]
+call calculator.divide [9, 2]
+call calculator.divide [9, 0]

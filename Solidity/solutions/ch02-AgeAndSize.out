@@ -1,0 +1,8 @@
+> deploy AgeAndSize from alice
+  ok: AgeAndSize is now "ageandsize"
+> ageandsize.isAdult(17) from alice
+  = false
+> ageandsize.isAdult(18) from alice
+  = true
+> ageandsize.price(1) from alice
+  = 2000000000000000000

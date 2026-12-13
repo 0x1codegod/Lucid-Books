@@ -1,0 +1,4 @@
+Notebook 800 7
+Error: Only 7 left
+Error: Cannot modify readonly property Product::$name
+Price cannot be negative

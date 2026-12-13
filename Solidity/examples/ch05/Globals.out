@@ -1,0 +1,16 @@
+> deploy Globals from alice
+  ok: Globals is now "globals"
+> globals.sender() from bob
+  = bob
+> globals.now_() from alice
+  = 1800000000
+> globals.blockNumber() from alice
+  = 100
+> globals.chain() from alice
+  = 1
+> globals.origin() from carol
+  = carol
+> globals.hash("lucid") from alice
+  = 0xcb202dfc5af939cd8d84ad8742848ba67d0ea603df448be9dba1272ae49d9cea
+> globals.paid() from alice with 2.0 ether
+  = 2000000000000000000

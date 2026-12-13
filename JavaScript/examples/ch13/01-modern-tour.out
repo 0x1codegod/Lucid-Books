@@ -1,0 +1,12 @@
+0 localhost
+2 [ 1, 2, 3 ] [ 3, 1, 2 ]
+[ 2, 1, 3 ] [ 99, 1, 2 ]
+{ a: 1, b: 2 }
+[Object: null prototype] {
+  Abuja: [ { n: 'Ada', city: 'Abuja' }, { n: 'Ngozi', city: 'Abuja' } ],
+  Lagos: [ { n: 'Tunde', city: 'Lagos' } ]
+}
+a/b/c
+1000000.5
+resolved from outside
+Could not read settings <- SyntaxError

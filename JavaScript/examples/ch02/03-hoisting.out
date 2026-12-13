@@ -1,0 +1,2 @@
+undefined
+ReferenceError: Cannot access 'late' before initialization

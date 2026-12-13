@@ -1,0 +1,16 @@
+compile LucidToken.sol
+deploy LucidToken ["Lucid Token", "LUC", "1000 ether"] as token from alice
+call token.name
+call token.totalSupply
+call token.balanceOf ["@alice"]
+tx token.transfer ["@bob", "100 ether"] from alice
+tx token.transfer ["@bob", "5000 ether"] from alice
+tx token.transfer ["0x0000000000000000000000000000000000000000", "1 ether"] from alice
+say Alice lets Bob spend up to 50 tokens on her behalf.
+tx token.approve ["@bob", "50 ether"] from alice
+call token.allowance ["@alice", "@bob"]
+tx token.transferFrom ["@alice", "@carol", "30 ether"] from bob
+call token.allowance ["@alice", "@bob"]
+tx token.transferFrom ["@alice", "@carol", "30 ether"] from bob
+tx token.burn ["10 ether"] from carol
+call token.totalSupply

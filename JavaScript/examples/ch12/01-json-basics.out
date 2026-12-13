@@ -1,0 +1,15 @@
+{"name":"Amaka","age":19,"skills":["HTML","CSS"],"active":true,"spouse":null}
+string
+{
+  "name": "Amaka",
+  "age": 19,
+  "skills": [
+    "HTML",
+    "CSS"
+  ],
+  "active": true,
+  "spouse": null
+}
+Amaka CSS
+[1,"two",true,null]
+just a string

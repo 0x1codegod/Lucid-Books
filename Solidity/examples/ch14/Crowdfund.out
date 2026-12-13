@@ -1,0 +1,53 @@
+# Campaign 1: goal 10 ether, runs for 7 days (604800 seconds). It will succeed.
+> deploy Crowdfund(10000000000000000000, 604800) from alice
+  ok: Crowdfund is now "win"
+> win.contribute() from bob with 6.0 ether
+  ok
+  event Contributed(backer=bob, amount=6000000000000000000, totalRaised=6000000000000000000)
+> win.contribute() from carol with 5.0 ether
+  ok
+  event Contributed(backer=carol, amount=5000000000000000000, totalRaised=11000000000000000000)
+> win.contribute() from dave
+  reverted: ZeroContribution()
+> win.claim() from alice
+  reverted: CampaignStillRunning()
+> win.timeLeft() from alice
+  = 604800
+(time moves forward 604800 seconds)
+> win.contribute() from dave with 1.0 ether
+  reverted: CampaignClosed()
+> win.claim() from bob
+  reverted: NotCreator(bob)
+> win.refund() from bob
+  reverted: GoalReached()
+> win.claim() from alice
+  ok
+  event Claimed(creator=alice, amount=11000000000000000000)
+> win.claim() from alice
+  reverted: AlreadyClaimed()
+> balance of win
+  = 0.0 ether
+# Campaign 2: the same goal, but only 4 ether arrive. It will fail, and the backers get refunds.
+> deploy Crowdfund(10000000000000000000, 604800) from alice
+  ok: Crowdfund is now "lose"
+> lose.contribute() from bob with 3.0 ether
+  ok
+  event Contributed(backer=bob, amount=3000000000000000000, totalRaised=3000000000000000000)
+> lose.contribute() from carol with 1.0 ether
+  ok
+  event Contributed(backer=carol, amount=1000000000000000000, totalRaised=4000000000000000000)
+(time moves forward 604800 seconds)
+> lose.claim() from alice
+  reverted: GoalNotReached(4000000000000000000, 10000000000000000000)
+> lose.refund() from bob
+  ok
+  event Refunded(backer=bob, amount=3000000000000000000)
+> lose.refund() from bob
+  reverted: NothingToRefund()
+> lose.refund() from carol
+  ok
+  event Refunded(backer=carol, amount=1000000000000000000)
+> lose.refund() from dave
+  reverted: NothingToRefund()
+> balance of lose
+  = 0.0 ether

@@ -1,0 +1,6 @@
+compile Greeter.sol
+deploy Greeter
+call greeter.greeting
+call greeter.greet ["Amaka"]
+tx greeter.setGreeting ["Good morning"] from bob
+call greeter.greet ["Amaka"]

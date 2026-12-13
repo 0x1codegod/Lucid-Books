@@ -1,0 +1,7 @@
+> deploy Auction(3600) from alice
+  ok: Auction is now "auction"
+> auction.isOpen() from alice
+  = true
+(time moves forward 3600 seconds)
+> auction.isOpen() from alice
+  = false

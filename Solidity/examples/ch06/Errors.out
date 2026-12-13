@@ -1,0 +1,26 @@
+> deploy Errors from alice
+  ok: Errors is now "errors"
+> errors.deposit() from alice with 1.0 ether
+  ok
+> errors.deposit() from alice
+  reverted: NotPositive()
+> errors.withdraw(2000000000000000000) from alice
+  reverted: InsufficientBalance(1000000000000000000, 2000000000000000000)
+> errors.withdraw(400000000000000000) from alice
+  ok
+> errors.balance(alice) from alice
+  = 600000000000000000
+> errors.inverse(0) from alice
+  reverted: Error("x must not be zero")
+> errors.inverse(8) from alice
+  = 125
+> errors.mustBePositive(0) from alice
+  reverted: NotPositive()
+> errors.neverThirteen(13) from alice
+  reverted: Panic(0x01) assertion failed
+> deploy Caller from alice
+  ok: Caller is now "caller"
+> caller.tryInverse(errors, 0) from alice
+  = "caught: x must not be zero"
+> caller.tryInverse(errors, 5) from alice
+  = "worked"

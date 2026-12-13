@@ -1,0 +1,10 @@
+Amaka
+19
+Abuja
+CSS
+{
+  name: 'Amaka',
+  age: 20,
+  address: { city: 'Abuja', country: 'Nigeria' },
+  level: 200
+}

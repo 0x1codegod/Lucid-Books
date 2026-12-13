@@ -1,0 +1,4 @@
+Hello, Lucid PHP!
+print works too
+echo can take several values
+Single quotes print \n literally

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Moving around the DOM</title></head>
+<body>
+  <ul id="menu">
+    <li id="one">One</li>
+    <li id="two"><a href="#">Two</a></li>
+    <li id="three">Three</li>
+  </ul>
+  <script>
+    const two = document.getElementById("two");
+    console.log(two.parentElement.id);
+    console.log(two.previousElementSibling.id, two.nextElementSibling.id);
+    console.log(two.firstElementChild.tagName);
+    console.log(two.querySelector("a").closest("ul").id);
+
+    const menu = document.getElementById("menu");
+    console.log("children:", menu.children.length);
+    console.log("childNodes:", menu.childNodes.length);   // includes the blank text between tags
+    console.log(menu.childNodes[0].nodeType, menu.children[0].nodeType);
+  </script>
+</body>
+</html>

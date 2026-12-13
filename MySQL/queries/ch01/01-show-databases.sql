@@ -1,0 +1,2 @@
+-- @mysql-only
+SHOW DATABASES;

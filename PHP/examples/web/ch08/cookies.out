@@ -1,0 +1,14 @@
+GET /web/ch08/cookies.php
+-> 200
+Set-Cookie: visits=1; expires=<date>; Max-Age=<n>; path=/; HttpOnly; SameSite=Lax
+Visit number 1
+
+GET /web/ch08/cookies.php
+-> 200
+Set-Cookie: visits=2; expires=<date>; Max-Age=<n>; path=/; HttpOnly; SameSite=Lax
+Visit number 2
+
+GET /web/ch08/cookies.php
+-> 200
+Set-Cookie: visits=3; expires=<date>; Max-Age=<n>; path=/; HttpOnly; SameSite=Lax
+Visit number 3

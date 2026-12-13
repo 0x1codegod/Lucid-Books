@@ -1,0 +1,5 @@
+compile ch02-AgeAndSize.sol
+deploy AgeAndSize
+call ageandsize.isAdult [17]
+call ageandsize.isAdult [18]
+call ageandsize.price [1]

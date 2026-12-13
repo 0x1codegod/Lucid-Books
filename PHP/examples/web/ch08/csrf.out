@@ -1,0 +1,12 @@
+POST /web/ch08/csrf.php csrf=guessed
+-> 403
+Set-Cookie: PHPSESSID=<id>; path=/
+Forbidden: bad token
+
+GET /web/ch08/csrf.php
+-> 200
+<form method="post"><input type="hidden" name="csrf" value="<token>"><button>Save</button></form>
+
+POST /web/ch08/csrf.php csrf={csrf}
+-> 200
+Saved

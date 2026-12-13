@@ -1,0 +1,17 @@
+GET /web/ch08/login.php
+-> 200
+Set-Cookie: PHPSESSID=<id>; path=/
+Not logged in
+
+POST /web/ch08/login.php password=guess
+-> 401
+Wrong password
+
+POST /web/ch08/login.php password=choose-a-long-random-password
+-> 200
+Set-Cookie: PHPSESSID=<id>; path=/
+Logged in as ada
+
+GET /web/ch08/login.php
+-> 200
+Hello ada

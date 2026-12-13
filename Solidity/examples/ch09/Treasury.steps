@@ -1,0 +1,11 @@
+compile Treasury.sol
+deploy Treasury from alice
+send treasury value 3 ether from bob
+tx treasury.withdraw ["1 ether"] from bob
+tx treasury.withdraw ["1 ether"] from alice
+tx treasury.transferOwnership ["@carol"] from alice
+tx treasury.acceptOwnership from bob
+tx treasury.acceptOwnership from carol
+call treasury.owner
+tx treasury.withdraw ["1 ether"] from alice
+balance treasury

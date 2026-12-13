@@ -1,0 +1,26 @@
+compile Crowdfund.sol
+say Campaign 1: goal 10 ether, runs for 7 days (604800 seconds). It will succeed.
+deploy Crowdfund ["10 ether", 604800] as win from alice
+tx win.contribute value 6 ether from bob
+tx win.contribute value 5 ether from carol
+tx win.contribute from dave
+tx win.claim from alice
+call win.timeLeft
+warp 604800
+tx win.contribute value 1 ether from dave
+tx win.claim from bob
+tx win.refund from bob
+tx win.claim from alice
+tx win.claim from alice
+balance win
+say Campaign 2: the same goal, but only 4 ether arrive. It will fail, and the backers get refunds.
+deploy Crowdfund ["10 ether", 604800] as lose from alice
+tx lose.contribute value 3 ether from bob
+tx lose.contribute value 1 ether from carol
+warp 604800
+tx lose.claim from alice
+tx lose.refund from bob
+tx lose.refund from bob
+tx lose.refund from carol
+tx lose.refund from dave
+balance lose

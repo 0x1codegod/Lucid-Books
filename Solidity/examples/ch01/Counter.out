@@ -1,0 +1,12 @@
+> deploy Counter from alice
+  ok: Counter is now "counter"
+> counter.count() from alice
+  = 0
+> counter.increment() from bob
+  ok, gas used 24123
+  event Incremented(by=bob, newCount=1)
+> counter.increment() from carol
+  ok
+  event Incremented(by=carol, newCount=2)
+> counter.count() from alice
+  = 2

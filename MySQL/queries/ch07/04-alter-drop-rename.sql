@@ -1,0 +1,14 @@
+-- @mysql-only
+CREATE TABLE scratch (
+  id   INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  note VARCHAR(100) NOT NULL,
+  PRIMARY KEY (id)
+);
+
+ALTER TABLE scratch ADD COLUMN priority TINYINT NOT NULL DEFAULT 0;
+ALTER TABLE scratch MODIFY COLUMN note VARCHAR(200) NOT NULL;
+ALTER TABLE scratch RENAME COLUMN note TO body;
+ALTER TABLE scratch DROP COLUMN priority;
+
+RENAME TABLE scratch TO scratch_old;
+DROP TABLE scratch_old;

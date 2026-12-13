@@ -1,0 +1,5 @@
+compile ch01-Notebook.sol
+deploy Notebook
+call notebook.note
+tx notebook.write ["Remember to test everything"] from bob
+call notebook.note

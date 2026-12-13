@@ -1,0 +1,8 @@
+200 true
+3 products
+Notebook A5: 800
+Ballpoint Pen: 150
+Desk Lamp: 6500
+404 false
+so check response.ok yourself
+network failure: TypeError

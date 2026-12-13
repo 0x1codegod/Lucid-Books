@@ -1,0 +1,23 @@
+> deploy Treasury from alice
+  ok: Treasury is now "treasury"
+> send treasury from bob with 3.0 ether
+  ok
+  event Received(from=bob, amount=3000000000000000000)
+> treasury.withdraw(1000000000000000000) from bob
+  reverted: NotOwner(bob)
+> treasury.withdraw(1000000000000000000) from alice
+  ok
+> treasury.transferOwnership(carol) from alice
+  ok
+  event OwnershipTransferStarted(previousOwner=alice, newOwner=carol)
+> treasury.acceptOwnership() from bob
+  reverted: NotPendingOwner(bob)
+> treasury.acceptOwnership() from carol
+  ok
+  event OwnershipTransferred(previousOwner=alice, newOwner=carol)
+> treasury.owner() from alice
+  = carol
+> treasury.withdraw(1000000000000000000) from alice
+  reverted: NotOwner(alice)
+> balance of treasury
+  = 2.0 ether

@@ -1,0 +1,36 @@
+# 100 recipients:
+> deploy LoopForever from alice
+  ok: LoopForever is now "loop100"
+> loop100.signUp(100) from alice
+  ok
+> loop100.payoutAll() from alice
+  ok, gas used 2236802
+# 300 recipients:
+> deploy LoopForever from alice
+  ok: LoopForever is now "loop300"
+> loop300.signUp(300) from alice
+  ok
+> loop300.payoutAll() from alice
+  ok, gas used 6705802
+# 1000 recipients (this test gives every transaction 15 million gas):
+> deploy LoopForever from alice
+  ok: LoopForever is now "loop1000"
+> loop1000.signUp(1000) from alice
+  ok
+> loop1000.payoutAll() from alice
+  failed: out of gas
+# Paged: the same 1000 recipients, 250 per transaction.
+> deploy PagedPayout from alice
+  ok: PagedPayout is now "paged"
+> paged.signUp(1000) from alice
+  ok
+> paged.payoutBatch(250) from alice
+  ok, gas used 5586712
+> paged.payoutBatch(250) from alice
+  ok, gas used 5569612
+> paged.payoutBatch(250) from alice
+  ok, gas used 5569612
+> paged.payoutBatch(250) from alice
+  ok, gas used 5569612
+> paged.next() from alice
+  = 1000

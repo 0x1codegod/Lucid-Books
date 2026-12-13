@@ -1,0 +1,17 @@
+compile Pull.sol
+deploy PushPayouts
+deploy Refuser
+tx pushpayouts.addWinner ["@alice"]
+tx pushpayouts.addWinner ["@refuser"]
+tx pushpayouts.addWinner ["@bob"]
+tx pushpayouts.fund value 3 ether from carol
+tx pushpayouts.payAll from carol
+say Now the pull version: the refuser cannot stop anybody else.
+deploy PullPayouts
+tx pullpayouts.credit ["@alice"] value 1 ether from carol
+tx pullpayouts.credit ["@refuser"] value 1 ether from carol
+tx pullpayouts.credit ["@bob"] value 1 ether from carol
+tx pullpayouts.withdraw from alice
+tx pullpayouts.withdraw from alice
+tx pullpayouts.withdraw from bob
+call pullpayouts.owed ["@refuser"]

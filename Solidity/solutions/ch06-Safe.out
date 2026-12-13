@@ -1,0 +1,8 @@
+> deploy Safe from alice
+  ok: Safe is now "safe"
+> safe.deposit() from bob with 1.0 ether
+  ok
+> safe.withdraw(2000000000000000000) from bob
+  reverted: TooMuch(1000000000000000000, 2000000000000000000)
+> safe.withdraw(1000000000000000000) from bob
+  ok

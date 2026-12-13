@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Notebook A5", "price": 800, "inStock": true },
+  { "id": 2, "name": "Ballpoint Pen", "price": 150, "inStock": true },
+  { "id": 3, "name": "Desk Lamp", "price": 6500, "inStock": false }
+]

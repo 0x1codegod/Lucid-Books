@@ -1,0 +1,24 @@
+> deploy Functions from alice
+  ok: Functions is now "functions"
+> functions.add(2, 3) from alice
+  = 5
+> functions.addThree(1, 2, 3) from alice
+  = 6
+> functions.storedPlus(5) from alice
+  = 15
+> functions.setStored(100) from alice
+  ok
+> functions.storedPlus(5) from alice
+  = 105
+> functions.divmod(17, 5) from alice
+  = [3, 2]
+> functions.minMax([8, 3, 9, 1]) from alice
+  = [1, 9]
+> functions.describe(7) from alice
+  = "a number"
+> functions.describe("hi") from alice
+  = "some text"
+> functions.useFree(21) from alice
+  = 42
+> functions.revealSecret() from alice
+  = 42

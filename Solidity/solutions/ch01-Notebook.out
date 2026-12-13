@@ -1,0 +1,8 @@
+> deploy Notebook from alice
+  ok: Notebook is now "notebook"
+> notebook.note() from alice
+  = ""
+> notebook.write("Remember to test everything") from bob
+  ok
+> notebook.note() from alice
+  = "Remember to test everything"

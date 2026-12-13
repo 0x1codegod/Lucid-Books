@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Form submit</title></head>
+<body>
+  <form id="signup">
+    <label>Email <input id="email" name="email" type="email" required></label>
+    <label>City <input id="city" name="city" type="text"></label>
+    <button type="submit">Join</button>
+  </form>
+  <p id="message"></p>
+  <script>
+    const form = document.getElementById("signup");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();                       // do not reload the page
+      const data = new FormData(form);
+      const email = data.get("email").trim();
+      const city = data.get("city").trim() || "unknown";
+      message.textContent = `Welcome ${email} from ${city}`;
+      console.log("submitted");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+int(42)
+bool(false)
+string(15) "ada@example.com"
+bool(false)
+string(19) "https://example.com"
+bool(true)
+NULL
+bool(false)
